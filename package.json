@@ -1,0 +1,43 @@
+{
+  "name": "desktop",
+  "type": "module",
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev:nuxt": "nuxt dev",
+    "dev:electron": "wait-on tcp:4000 && cross-env ELECTRON_DEV=1 electron .",
+    "dev": "concurrently -k -n NUXT,ELECTRON -c cyan,magenta \"npm run dev:nuxt\" \"npm run dev:electron\"",
+    "build": "nuxt generate",
+    "start:electron": "electron .",
+    "nuxt:dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/ui": "^4.9.0",
+    "@pinia/nuxt": "^0.11.3",
+    "@vueuse/core": "^14.3.0",
+    "@vueuse/nuxt": "^14.3.0",
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.2.0",
+    "nuxt": "^4.4.8",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.38",
+    "vue-draggable-plus": "^0.6.1",
+    "vue-router": "^5.1.0"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.81",
+    "@types/markdown-it": "^14.1.2",
+    "concurrently": "^9.0.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.3.6",
+    "wait-on": "^8.0.0"
+  }
+}
